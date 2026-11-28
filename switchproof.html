@@ -285,14 +285,14 @@ html[data-theme] .prompt-bar:focus,html[data-theme] .prompt-bar:focus-visible{ba
       <div>
         <div class="hero-tag reveal">Python &middot; React &middot; LLM Evaluation</div>
         <h1 class="hero-title reveal">SwitchProof</h1>
-        <p class="hero-tagline reveal">Prove you can switch to a cheaper AI model without losing quality.</p>
+      <p class="hero-tagline reveal">Find which support tickets a cheaper model classifies accurately.</p>
         <p class="hero-desc reveal">Open models are 10&ndash;100&times; cheaper than frontier models like Claude, and often just as good on narrow tasks &mdash; but teams can&rsquo;t prove the cheaper one is safe on their own traffic, so they overpay. <strong>SwitchProof measures exactly where the switch is safe, grades it against the truth (not the incumbent), and puts a dollar figure on it.</strong></p>
 
         <div class="stat-row reveal">
           <div class="stat-card"><div class="stat-val">46%</div><div class="stat-label">Traffic switchable</div></div>
           <div class="stat-card"><div class="stat-val">79%</div><div class="stat-label">Accuracy after routing</div></div>
           <div class="stat-card"><div class="stat-val">~100&times;</div><div class="stat-label">Cheaper per call</div></div>
-          <div class="stat-card"><div class="stat-val">$15K</div><div class="stat-label">Saved / year</div></div>
+          <div class="stat-card"><div class="stat-val">$15K</div><div class="stat-label">Projected / year</div></div>
         </div>
 
         <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
@@ -388,7 +388,7 @@ html[data-theme] .prompt-bar:focus,html[data-theme] .prompt-bar:focus-visible{ba
 <section style="background:var(--bg-warm);padding-top:60px;">
   <div class="wrap">
     <p class="s-title reveal">Where the switch is safe</p>
-    <p class="s-lead reveal">Of 77 categories, SwitchProof moved 36 to the cheap model and kept 41 on the frontier &mdash; 46% of real traffic switched, with quality checked on every slice.</p>
+    <p class="s-lead reveal">Of 77 categories, SwitchProof moved 36 to the cheap model and kept 41 on the frontier &mdash; 46% of the benchmark sample was assigned to the cheaper model.</p>
 
     <div class="splitbar reveal">
       <div class="seg sw" style="width:46.4%;">Switch &middot; 46%</div>
@@ -438,7 +438,7 @@ html[data-theme] .prompt-bar:focus,html[data-theme] .prompt-bar:focus-visible{ba
 <section>
   <div class="wrap">
     <p class="s-title reveal">The Result</p>
-    <p class="s-lead reveal">900 real Banking77 tickets, Claude Sonnet vs a Llama model that costs ~100&times; less. Routing on correctness beats both a naive switch and staying put.</p>
+    <p class="s-lead reveal">900 real Banking77 tickets, Claude Sonnet vs a Llama model that costs ~100&times; less. The hybrid allocation scored highest on this labeled sample.</p>
 
     <div class="diff-grid reveal">
       <div class="diff-card before">
@@ -463,7 +463,7 @@ html[data-theme] .prompt-bar:focus,html[data-theme] .prompt-bar:focus-visible{ba
       <div class="cost hybrid">
         <div class="top"><span class="name">SwitchProof routing</span><span class="amt">$1,462 / mo</span></div>
         <div class="track"><div class="fill" data-w="54"></div></div>
-        <div class="note"><b>Saves 46% (~$15K/yr)</b> at quality above the all-frontier baseline.</div>
+        <div class="note"><b>Projected savings of 46% (~$15K/yr)</b> at one million calls per month and the displayed token prices.</div>
       </div>
       <div class="cost allopen">
         <div class="top"><span class="name">Naive all-open</span><span class="amt">$25 / mo</span></div>
@@ -472,7 +472,7 @@ html[data-theme] .prompt-bar:focus,html[data-theme] .prompt-bar:focus-visible{ba
       </div>
     </div>
 
-    <p class="scope reveal">An early prototype tested on a public benchmark, not a finished product &mdash; but every figure is real, measured on live model calls, and reported with confidence intervals. The point was never the savings; it&rsquo;s the guardrail that stops a cost cut from silently breaking what already works.</p>
+    <p class="scope reveal">The report uses 900 labeled Banking77 tickets. It selects and scores its routing choices on those same tickets, using the known intent of each one. A production trial would need to predict intent before routing and test on held-out traffic. Savings are projections at one million calls per month and the displayed token prices.</p>
   </div>
 </section>
 
